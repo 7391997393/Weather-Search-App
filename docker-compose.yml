@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY}
+    ports: ["8080:8080"]
+  frontend:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [backend]

@@ -1,0 +1,3 @@
+package com.vidya.weather.exception;
+import com.vidya.weather.dto.ApiError; import java.time.Instant; import org.springframework.http.*; import org.springframework.web.bind.annotation.*;
+@RestControllerAdvice public class GlobalExceptionHandler { @ExceptionHandler(WeatherException.class) ResponseEntity<ApiError> weather(WeatherException e){return ResponseEntity.status(e.status()).body(new ApiError(e.code(),e.getMessage(),e.status().value(),Instant.now()));} @ExceptionHandler(Exception.class) ResponseEntity<ApiError> unknown(Exception e){return ResponseEntity.status(500).body(new ApiError("INTERNAL_ERROR","Something went wrong.",500,Instant.now()));} }
